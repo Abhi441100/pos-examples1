@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>POS — Process & OS Programming Examples</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--soft:#111827}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071028 0%, #081127 100%);color:#e6eef6}
+    .wrap{max-width:1000px;margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    p.lead{color:var(--muted);margin:6px 0 18px}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    pre{background:#021024;padding:12px;border-radius:8px;overflow:auto;border:1px solid rgba(255,255,255,0.03)}
+    code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;color:#cfefff}
+    details{margin-top:8px}
+    summary{cursor:pointer;color:var(--accent)}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:20px;color:var(--muted);font-size:13px}
+    .download{background:var(--accent);color:#022; border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .copy{background:transparent;border:1px dashed rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+    .section-title{display:flex;justify-content:space-between;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>POS — Process &amp; OS Programming Examples</h1>
+        <p class="lead">A single-file static website containing the questions and working Python examples you provided. Use the copy buttons to paste code into your editor, or download the whole page.</p>
+      </div>
+    </header>
+
+    <nav>
+      <button class="btn" onclick="scrollToId('shared-memory')">Shared Memory</button>
+      <button class="btn" onclick="scrollToId('message-passing')">Message Passing</button>
+      <button class="btn" onclick="scrollToId('multithreading-fib')">Multithreading — Fibonacci</button>
+      <button class="btn" onclick="scrollToId('bounded-buffer')">Bounded Buffer</button>
+      <button class="btn" onclick="scrollToId('memory-management')">Memory Management</button>
+      <button class="btn" onclick="scrollToId('disk-scheduling')">Disk Scheduling / Simple FS</button>
+    </nav>
+
+    <!-- Section: Shared Memory -->
+    <section id="shared-memory" class="card">
+      <div class="section-title">
+        <h2>Question: Process communication using Shared memory</h2>
+        <div class="small">Python (multiprocessing.Value)</div>
+      </div>
+
+      <details open>
+        <summary>Code (click to view)</summary>
+        <pre><code># import multiprocessing
+# import time
+
+# def worker(shared_value):
+#     shared_value.value = 42
+#     print("Worker process: Shared value updated to", shared_value.value)
+
+# if __name__ == "__main__":
+#     shared_value = multiprocessing.Value('i', 0)
+#     process = multiprocessing.Process(target=worker, args=(shared_value,))
+#     process.start()
+#     process.join()
+#     print("Main process: Shared value is", shared_value.value)
+
+# --- Original code (uncomment above to run) ---
+</code></pre>
+        <div class="controls">
+          <button class="copy" data-target="shared-memory-code">Copy code</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section: Message Passing -->
+    <section id="message-passing" class="card">
+      <div class="section-title">
+        <h2>Question: Process communication using message passing</h2>
+        <div class="small">Python (multiprocessing.Queue)</div>
+      </div>
+
+      <details>
+        <summary>Code (click to view)</summary>
+        <pre id="message-passing-code"><code>import multiprocessing
+
+def sender(queue):
+    message = "Hello, Receiver!"
+    queue.put(message)
+    print("Sender sent:", message)
+
+def receiver(queue):
+    message = queue.get()
+    print("Receiver received:", message)
+
+if __name__ == "__main__":
+    queue = multiprocessing.Queue()
+    sender_process = multiprocessing.Process(target=sender, args=(queue,))
+    receiver_process = multiprocessing.Process(target=receiver, args=(queue,))
+    sender_process.start()
+    receiver_process.start()
+    sender_process.join()
+    receiver_process.join()
+</code></pre>
+        <div class="controls">
+          <button class="copy" data-target="message-passing-code">Copy code</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section: Multithreading Fibonacci -->
+    <section id="multithreading-fib" class="card">
+      <div class="section-title">
+        <h2>Question: POS program for multithreading and Fibonacci generation</h2>
+        <div class="small">Python (threading)</div>
+      </div>
+
+      <details>
+        <summary>Code (click to view)</summary>
+        <pre id="multithread-code"><code>import threading
+
+fib = []
+n = int(input("Enter number of terms: "))
+
+def generate_fibonacci():
+    global fib
+    fib = [0, 1]
+    for i in range(2, n):
+        fib.append(fib[i-1] + fib[i-2])
+
+thread = threading.Thread(target=generate_fibonacci)
+thread.start()
+thread.join()
+
+print("Fibonacci Sequence:", fib)
+</code></pre>
+        <div class="controls">
+          <button class="copy" data-target="multithread-code">Copy code</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section: Bounded Buffer -->
+    <section id="bounded-buffer" class="card">
+      <div class="section-title">
+        <h2>Question: POS program for process synchronization and bounded buffer problem</h2>
+        <div class="small">Python (threading + queue)</div>
+      </div>
+
+      <details>
+        <summary>Code (click to view)</summary>
+        <pre id="bounded-code"><code>import threading
+import queue
+import time
+import random
+
+BUFFER_SIZE = 5
+buffer = queue.Queue(BUFFER_SIZE)
+
+def producer():
+    for i in range(10):
+        item = random.randint(1, 100)
+        buffer.put(item)
+        print(f"Produced: {item}")
+        time.sleep(random.uniform(0.1, 1))
+
+def consumer():
+    for i in range(10):
+        item = buffer.get()
+        print(f"Consumed: {item}")
+        time.sleep(random.uniform(0.1, 1))
+
+prod_thread = threading.Thread(target=producer)
+cons_thread = threading.Thread(target=consumer)
+
+prod_thread.start()
+cons_thread.start()
+
+prod_thread.join()
+cons_thread.join()
+</code></pre>
+        <div class="controls">
+          <button class="copy" data-target="bounded-code">Copy code</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section: Memory Management -->
+    <section id="memory-management" class="card">
+      <div class="section-title">
+        <h2>Question: POS program for memory management technique</h2>
+        <div class="small">Python (gc, weakref, generators, memory_profiler)</div>
+      </div>
+
+      <details>
+        <summary>Code (click to view)</summary>
+        <pre id="memory-code"><code>import os
+import gc
+gc.collect()
+os.remove("file.txt")
+
+import weakref
+
+class MyClass:
+    pass
+
+obj = MyClass()
+weak_ref = weakref.ref(obj)
+obj_ref = weak_ref()
+
+def my_generator():
+    for i in range(1000):
+        print(i)
+        yield i
+
+for value in my_generator():
+    print(value)
+
+from memory_profiler import profile
+
+@profile
+def my_function():
+    pass
+
+my_function()
+</code></pre>
+        <div class="controls">
+          <button class="copy" data-target="memory-code">Copy code</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section: Disk Scheduling / Simple FS -->
+    <section id="disk-scheduling" class="card">
+      <div class="section-title">
+        <h2>Question: POS program for disk scheduling and simple file system design</h2>
+        <div class="small">Python (example scheduler)</div>
+      </div>
+
+      <details>
+        <summary>Code (click to view)</summary>
+        <pre id="disk-code"><code>import datetime
+
+class Task:
+    def __init__(self, name, risk_level, deadline):
+        self.name = name
+        self.risk_level = risk_level
+        self.deadline = deadline
+
+class RiskScheduler:
+    def __init__(self):
+        self.tasks = []
+
+    def add_task(self, task):
+        self.tasks.append(task)
+
+    def schedule_tasks(self):
+        self.tasks.sort(key=lambda task: (task.risk_level, task.deadline))
+        for task in self.tasks:
+            print(f"Task: {task.name}, Risk level: {task.risk_level}, Deadline: {task.deadline}")
+
+def main():
+    scheduler = RiskScheduler()
+    while True:
+        print("1. Add task")
+        print("2. Schedule tasks")
+        print("3. Exit")
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            name = input("Enter task name: ")
+            risk_level = int(input("Enter risk level (1-5): "))
+            deadline = datetime.datetime.strptime(input("Enter deadline (YYYY-MM-DD): "), "%Y-%m-%d").date()
+            task = Task(name, risk_level, deadline)
+            scheduler.add_task(task)
+
+        elif choice == "2":
+            scheduler.schedule_tasks()
+
+        elif choice == "3":
+            break
+
+        else:
+            print("Invalid choice, please try again.")
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+        <div class="controls">
+          <button class="copy" data-target="disk-code">Copy code</button>
+        </div>
+      </details>
+    </section>
+
+    <div class="card">
+      <h3>Notes &amp; How to use</h3>
+      <ul>
+        <li class="small">This is a static single-file HTML you can save as <code>pos_examples.html</code> and open locally.</li>
+        <li class="small">To run Python examples, copy the code to <code>.py</code> files and run with Python 3. Some examples use multiprocessing or memory_profiler which may require installing modules.</li>
+        <li class="small">To host for free: push the file to a GitHub repository and enable GitHub Pages (gh-pages or main branch), or drag-and-drop to Netlify / Vercel. (No server-side code required.)</li>
+      </ul>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="download" id="downloadBtn">Download HTML</button>
+        <button class="btn" onclick="alert('Pro tip: Use GitHub Pages to host for free — create a repo and upload this file.')">Hosting tip</button>
+      </div>
+    </div>
+
+    <footer>
+      Created for you — feel free to edit the examples. If you want a multi-page site, dark/light themes, or runnable in-browser Python (via Pyodide), tell me and I will expand it.
+    </footer>
+  </div>
+
+  <script>
+    function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+
+    document.querySelectorAll('.copy').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const targetId = btn.dataset.target;
+        const codeEl = document.getElementById(targetId) || btn.closest('details').querySelector('pre');
+        const text = codeEl.innerText;
+        navigator.clipboard.writeText(text).then(()=>{
+          btn.textContent = 'Copied!';
+          setTimeout(()=>btn.textContent = 'Copy code', 1500);
+        }).catch(()=>{alert('Copy failed — select the code and press Ctrl+C');});
+      });
+    });
+
+    // Download page as HTML file
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'pos_examples.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
